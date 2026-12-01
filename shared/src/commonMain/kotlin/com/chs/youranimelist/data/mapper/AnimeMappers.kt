@@ -24,7 +24,7 @@ fun AnimeBasicInfo?.toAnimeInfo(): AnimeInfo {
         id = this?.id ?: 0,
         idMal = this?.idMal ?: 0,
         title = this?.title?.romaji ?: this?.title?.english ?: "",
-        imageUrl = this?.coverImage?.large,
+        imageUrl = this?.coverImage?.toLoadQuality(),
         imagePlaceColor = this?.coverImage?.color,
         averageScore = this?.averageScore ?: 0,
         favourites = this?.favourites ?: 0,
@@ -118,7 +118,7 @@ fun AnimeDetailInfoQuery.Data.toAnimeDetailInfo(): AnimeDetailInfo {
                     id = it?.characterBasicInfo?.id ?: 0,
                     name = it?.characterBasicInfo?.name?.full ?: "",
                     nativeName = it?.characterBasicInfo?.name?.native ?: "",
-                    imageUrl = it?.characterBasicInfo?.image?.large,
+                    imageUrl = it?.characterBasicInfo?.image?.toLoadQuality(),
                     favourites = it?.characterBasicInfo?.favourites ?: 0
                 )
             } ?: emptyList()
@@ -167,4 +167,8 @@ fun AnimeEntity.toAnimeInfo(): AnimeSavedInfo {
         averageScore = this.averageScore,
         favourites = this.favourites
     )
+}
+
+fun AnimeBasicInfo.CoverImage.toLoadQuality(): String? {
+    return ""
 }

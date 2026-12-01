@@ -1,5 +1,5 @@
 [versions]
-androidStudioGradlePlugin = "9.5.2"
+androidStudioGradlePlugin = "9.5.3"
 
 compileSdkVersion = "37"
 componentsResources = "1.12.2"

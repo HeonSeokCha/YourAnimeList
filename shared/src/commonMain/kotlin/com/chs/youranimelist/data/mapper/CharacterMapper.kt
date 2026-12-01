@@ -1,6 +1,7 @@
 package com.chs.youranimelist.data.mapper
 
 import com.chs.youranimelist.data.ActorDetailQuery
+import com.chs.youranimelist.data.CharacterDetailAnimeListQuery
 import com.chs.youranimelist.data.CharacterDetailQuery
 import com.chs.youranimelist.data.Util
 import com.chs.youranimelist.data.source.db.entity.CharacterEntity
@@ -16,7 +17,7 @@ fun CharacterBasicInfo?.toCharacterInfo(): CharacterInfo {
         id = this?.id ?: 0,
         name = this?.name?.full ?: "",
         nativeName = this?.name?.native ?: "",
-        imageUrl = this?.image?.large,
+        imageUrl = this?.image?.toLoadQuality(),
         favourites = this?.favourites ?: 0
     )
 }
@@ -28,7 +29,7 @@ fun CharacterDetailQuery.Character.toCharacterDetailInfo(): CharacterDetailInfo 
                 id = this.id,
                 name = this.name?.full ?: "",
                 nativeName = this.name?.native ?: "",
-                imageUrl = this.image?.large,
+                imageUrl = this.image?.toLoadQuality(),
                 favourites = this.favourites ?: 0
             )
         },
@@ -55,7 +56,7 @@ fun CharacterDetailQuery.VoiceActor?.toVoiceActorInfo(): VoiceActorInfo {
         id = this?.id ?: 0,
         name = this?.name?.userPreferred ?: "",
         nativeName = this?.name?.native ?: "",
-        imageUrl = this?.image?.large,
+        imageUrl = this?.image?.toLoadQuality(),
         language = this?.languageV2 ?: ""
     )
 }
@@ -87,7 +88,7 @@ fun ActorDetailQuery.Data?.toVoiceActorDetailInfo(): VoiceActorDetailInfo {
             name = this?.Staff?.name?.userPreferred ?: "",
             nativeName = this?.Staff?.name?.native ?: "",
             language = this?.Staff?.language ?: "",
-            imageUrl = this?.Staff?.image?.large
+            imageUrl = this?.Staff?.image?.toLoadQuality()
         ),
         gender = this?.Staff?.gender ?: "",
         birthDate = Util.convertToDateFormat(
@@ -113,4 +114,16 @@ fun ActorDetailQuery.Data?.toVoiceActorDetailInfo(): VoiceActorDetailInfo {
         favorite = this?.Staff?.favourites ?: 0,
         description = this?.Staff?.description ?: "",
     )
+}
+
+fun ActorDetailQuery.Image.toLoadQuality(): String? {
+    return ""
+}
+
+fun CharacterDetailQuery.Image.toLoadQuality(): String? {
+    return ""
+}
+
+fun CharacterBasicInfo.Image.toLoadQuality(): String? {
+    return ""
 }
