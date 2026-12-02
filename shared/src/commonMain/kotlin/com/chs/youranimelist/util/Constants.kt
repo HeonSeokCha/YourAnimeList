@@ -10,4 +10,5 @@ object Constants {
     const val PAGING_SIZE: Int = 3
     val MAL_API_CLIENT_ID: String = BuildKonfig.API_ACCESS_KEY
     const val DATA_STORE_FILE_NAME = "prefs.preferences_pb"
+    const val PREF_KEY_LOAD_QUALITY: String = "pref_key_load_quality"
 }

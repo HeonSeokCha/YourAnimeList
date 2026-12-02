@@ -9,6 +9,7 @@ import com.chs.youranimelist.util.Constants
 import com.chs.youranimelist.data.ActorDetailQuery
 import com.chs.youranimelist.data.mapper.toVoiceActorDetailInfo
 import com.chs.youranimelist.data.paging.VoiceActorAnimePagingSource
+import com.chs.youranimelist.data.source.DataStorePrefManager
 import com.chs.youranimelist.data.type.MediaSort
 import com.chs.youranimelist.domain.model.AnimeInfo
 import com.chs.youranimelist.domain.model.CharacterInfo
@@ -17,11 +18,13 @@ import com.chs.youranimelist.util.DataResult
 import com.chs.youranimelist.domain.model.VoiceActorDetailInfo
 import com.chs.youranimelist.domain.repository.ActorRepository
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.single
 import org.koin.core.annotation.Single
 
 @Single(binds = [ActorRepository::class])
 class ActorRepositoryImpl(
-    private val apolloClient: ApolloClient
+    private val apolloClient: ApolloClient,
+    private val dataStorePrefManager: DataStorePrefManager
 ) : ActorRepository {
 
     override suspend fun getActorDetailInfo(actorId: Int): DataResult<VoiceActorDetailInfo, DataError.RemoteError> {
@@ -38,7 +41,8 @@ class ActorRepositoryImpl(
                 }
             }
 
-            DataResult.Success(response.data.toVoiceActorDetailInfo())
+            val quality = dataStorePrefManager.getQuality().single()
+            DataResult.Success(response.data.toVoiceActorDetailInfo(quality))
         } catch (e: Exception) {
             DataResult.Error(DataError.RemoteError(e.message))
         }

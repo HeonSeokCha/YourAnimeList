@@ -33,6 +33,7 @@ import com.chs.youranimelist.data.mapper.toAnimeEntity
 import com.chs.youranimelist.data.mapper.toAnimeInfo
 import com.chs.youranimelist.data.mapper.toAnimeRecommendList
 import com.chs.youranimelist.data.mapper.toAnimeThemeInfo
+import com.chs.youranimelist.data.source.DataStorePrefManager
 import com.chs.youranimelist.data.source.MalService
 import com.chs.youranimelist.domain.model.AnimeSavedInfo
 import com.chs.youranimelist.domain.model.SeasonType
@@ -42,6 +43,7 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.single
 import kotlinx.coroutines.withContext
 import org.koin.core.annotation.Single
 
@@ -51,7 +53,8 @@ class AnimeRepositoryImpl(
     private val malService: MalService,
     private val animeDao: AnimeListDao,
     private val genreDao: GenreDao,
-    private val tagDao: TagDao
+    private val tagDao: TagDao,
+    private val dataStorePrefManager: DataStorePrefManager
 ) : AnimeRepository {
 
     override suspend fun getAnimeRecommendList(
@@ -80,7 +83,8 @@ class AnimeRepositoryImpl(
                 }
             }
 
-            DataResult.Success(response.data.toAnimeRecommendList())
+            val quality = dataStorePrefManager.getQuality().single()
+            DataResult.Success(response.data.toAnimeRecommendList(quality))
         } catch (e: Exception) {
             DataResult.Error(DataError.RemoteError(e.message))
         }
@@ -123,7 +127,8 @@ class AnimeRepositoryImpl(
                 }
             }
 
-            DataResult.Success(response.data!!.toAnimeDetailInfo())
+            val quality = dataStorePrefManager.getQuality().single()
+            DataResult.Success(response.data!!.toAnimeDetailInfo(quality))
         } catch (e: Exception) {
             DataResult.Error(DataError.RemoteError(e.message))
         }

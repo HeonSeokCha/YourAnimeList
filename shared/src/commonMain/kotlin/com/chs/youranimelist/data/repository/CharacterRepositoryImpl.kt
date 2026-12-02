@@ -11,6 +11,7 @@ import com.chs.youranimelist.data.mapper.toCharacterDetailInfo
 import com.chs.youranimelist.data.mapper.toCharacterEntity
 import com.chs.youranimelist.data.mapper.toCharacterInfo
 import com.chs.youranimelist.data.paging.CharaAnimePagingSource
+import com.chs.youranimelist.data.source.DataStorePrefManager
 import com.chs.youranimelist.data.source.db.dao.CharaListDao
 import com.chs.youranimelist.domain.model.AnimeInfo
 import com.chs.youranimelist.domain.model.CharacterDetailInfo
@@ -21,12 +22,14 @@ import com.chs.youranimelist.util.DataError
 import com.chs.youranimelist.util.DataResult
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.single
 import org.koin.core.annotation.Single
 
 @Single(binds = [CharacterRepository::class])
 class CharacterRepositoryImpl(
     private val apolloClient: ApolloClient,
-    private val dao: CharaListDao
+    private val dao: CharaListDao,
+    private val dataStorePrefManager: DataStorePrefManager
 ) : CharacterRepository {
 
     override suspend fun getCharacterDetailInfo(characterId: Int): DataResult<CharacterDetailInfo, DataError.RemoteError> {
@@ -42,7 +45,8 @@ class CharacterRepositoryImpl(
                     DataResult.Error(DataError.RemoteError(response.exception!!.message))
                 }
             }
-            DataResult.Success(response.data?.character?.toCharacterDetailInfo()!!)
+            val quality = dataStorePrefManager.getQuality().single()
+            DataResult.Success(response.data?.character?.toCharacterDetailInfo(quality)!!)
         } catch (e: Exception) {
             DataResult.Error(DataError.RemoteError(e.message))
         }

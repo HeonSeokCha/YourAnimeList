@@ -8,28 +8,29 @@ import com.chs.youranimelist.data.source.db.entity.CharacterEntity
 import com.chs.youranimelist.domain.model.CharacterDetailInfo
 import com.chs.youranimelist.domain.model.CharacterInfo
 import com.chs.youranimelist.data.fragment.CharacterBasicInfo
+import com.chs.youranimelist.data.model.LoadQuality
 import com.chs.youranimelist.domain.model.VoiceActorDetailInfo
 import com.chs.youranimelist.domain.model.VoiceActorInfo
 
 
-fun CharacterBasicInfo?.toCharacterInfo(): CharacterInfo {
+fun CharacterBasicInfo?.toCharacterInfo(quality: LoadQuality): CharacterInfo {
     return CharacterInfo(
         id = this?.id ?: 0,
         name = this?.name?.full ?: "",
         nativeName = this?.name?.native ?: "",
-        imageUrl = this?.image?.toLoadQuality(),
+        imageUrl = this?.image?.toLoadQuality(quality),
         favourites = this?.favourites ?: 0
     )
 }
 
-fun CharacterDetailQuery.Character.toCharacterDetailInfo(): CharacterDetailInfo {
+fun CharacterDetailQuery.Character.toCharacterDetailInfo(quality: LoadQuality): CharacterDetailInfo {
     return CharacterDetailInfo(
         characterInfo = with(this.characterBasicInfo) {
             CharacterInfo(
                 id = this.id,
                 name = this.name?.full ?: "",
                 nativeName = this.name?.native ?: "",
-                imageUrl = this.image?.toLoadQuality(),
+                imageUrl = this.image?.toLoadQuality(quality),
                 favourites = this.favourites ?: 0
             )
         },
@@ -45,18 +46,18 @@ fun CharacterDetailQuery.Character.toCharacterDetailInfo(): CharacterDetailInfo 
         age = this.age ?: "",
         voiceActorInfo = this.media?.edges?.mapNotNull {
             it?.voiceActors?.mapNotNull { voiceActor ->
-                voiceActor.toVoiceActorInfo()
+                voiceActor.toVoiceActorInfo(quality)
             }
         }!!.flatten().distinctBy { it.name }
     )
 }
 
-fun CharacterDetailQuery.VoiceActor?.toVoiceActorInfo(): VoiceActorInfo {
+fun CharacterDetailQuery.VoiceActor?.toVoiceActorInfo(quality: LoadQuality): VoiceActorInfo {
     return VoiceActorInfo(
         id = this?.id ?: 0,
         name = this?.name?.userPreferred ?: "",
         nativeName = this?.name?.native ?: "",
-        imageUrl = this?.image?.toLoadQuality(),
+        imageUrl = this?.image?.toLoadQuality(quality),
         language = this?.languageV2 ?: ""
     )
 }
@@ -81,14 +82,14 @@ fun CharacterInfo.toCharacterEntity(): CharacterEntity {
     )
 }
 
-fun ActorDetailQuery.Data?.toVoiceActorDetailInfo(): VoiceActorDetailInfo {
+fun ActorDetailQuery.Data?.toVoiceActorDetailInfo(quality: LoadQuality): VoiceActorDetailInfo {
     return VoiceActorDetailInfo(
         voiceActorInfo = VoiceActorInfo(
             id = this?.Staff?.id ?: 0,
             name = this?.Staff?.name?.userPreferred ?: "",
             nativeName = this?.Staff?.name?.native ?: "",
             language = this?.Staff?.language ?: "",
-            imageUrl = this?.Staff?.image?.toLoadQuality()
+            imageUrl = this?.Staff?.image?.toLoadQuality(quality)
         ),
         gender = this?.Staff?.gender ?: "",
         birthDate = Util.convertToDateFormat(
@@ -116,14 +117,24 @@ fun ActorDetailQuery.Data?.toVoiceActorDetailInfo(): VoiceActorDetailInfo {
     )
 }
 
-fun ActorDetailQuery.Image.toLoadQuality(): String? {
-    return ""
+fun ActorDetailQuery.Image.toLoadQuality(quality: LoadQuality): String? {
+    return when (quality) {
+        LoadQuality.MEDIUM -> this.medium
+        else -> this.large
+    }
 }
 
-fun CharacterDetailQuery.Image.toLoadQuality(): String? {
-    return ""
+fun CharacterDetailQuery.Image.toLoadQuality(quality: LoadQuality): String? {
+    return when (quality) {
+        LoadQuality.MEDIUM -> this.medium
+        else -> this.large
+    }
 }
 
-fun CharacterBasicInfo.Image.toLoadQuality(): String? {
-    return ""
+fun CharacterBasicInfo.Image.toLoadQuality(quality: LoadQuality): String? {
+    return when (quality) {
+        LoadQuality.MEDIUM -> this.medium
+        LoadQuality.LARGE -> this.large
+        LoadQuality.EXTRA_LARGE -> this.large
+    }
 }

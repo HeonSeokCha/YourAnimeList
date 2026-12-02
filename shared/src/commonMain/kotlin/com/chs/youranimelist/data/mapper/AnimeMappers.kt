@@ -5,6 +5,7 @@ import com.chs.youranimelist.data.source.db.entity.AnimeEntity
 import com.chs.youranimelist.data.AnimeDetailInfoQuery
 import com.chs.youranimelist.data.HomeAnimeListQuery
 import com.chs.youranimelist.data.fragment.AnimeBasicInfo
+import com.chs.youranimelist.data.model.LoadQuality
 import com.chs.youranimelist.data.model.ResponseMalInfo
 import com.chs.youranimelist.data.model.ResponseMalThemeInfo
 import com.chs.youranimelist.domain.model.AnimeDetailInfo
@@ -19,12 +20,12 @@ import com.chs.youranimelist.domain.model.StudioInfo
 import com.chs.youranimelist.domain.model.TrailerInfo
 import com.chs.youranimelist.domain.model.TagInfo
 
-fun AnimeBasicInfo?.toAnimeInfo(): AnimeInfo {
+fun AnimeBasicInfo?.toAnimeInfo(quality: LoadQuality): AnimeInfo {
     return AnimeInfo(
         id = this?.id ?: 0,
         idMal = this?.idMal ?: 0,
         title = this?.title?.romaji ?: this?.title?.english ?: "",
-        imageUrl = this?.coverImage?.toLoadQuality(),
+        imageUrl = this?.coverImage?.toLoadQuality(quality),
         imagePlaceColor = this?.coverImage?.color,
         averageScore = this?.averageScore ?: 0,
         favourites = this?.favourites ?: 0,
@@ -35,11 +36,11 @@ fun AnimeBasicInfo?.toAnimeInfo(): AnimeInfo {
     )
 }
 
-fun HomeAnimeListQuery.Data?.toAnimeRecommendList(): AnimeRecommendList {
+fun HomeAnimeListQuery.Data?.toAnimeRecommendList(quality: LoadQuality): AnimeRecommendList {
     return AnimeRecommendList(
         bannerList = this?.viewPager?.media?.map {
             AnimHomeBannerInfo(
-                animeInfo = it?.animeBasicInfo.toAnimeInfo(),
+                animeInfo = it?.animeBasicInfo.toAnimeInfo(quality),
                 description = it?.description ?: "",
                 startDate = Util.convertToDateFormat(
                     it?.startDate?.year,
@@ -52,19 +53,19 @@ fun HomeAnimeListQuery.Data?.toAnimeRecommendList(): AnimeRecommendList {
             )
         } ?: emptyList(),
         animeBasicList = listOf(
-            this?.trending?.media?.map { it?.animeBasicInfo.toAnimeInfo() } ?: emptyList(),
-            this?.popular?.media?.map { it?.animeBasicInfo.toAnimeInfo() } ?: emptyList(),
-            this?.upComming?.media?.map { it?.animeBasicInfo.toAnimeInfo() } ?: emptyList(),
-            this?.allTime?.media?.map { it?.animeBasicInfo.toAnimeInfo() } ?: emptyList(),
-            this?.topList?.media?.map { it?.animeBasicInfo.toAnimeInfo() } ?: emptyList()
+            this?.trending?.media?.map { it?.animeBasicInfo.toAnimeInfo(quality) } ?: emptyList(),
+            this?.popular?.media?.map { it?.animeBasicInfo.toAnimeInfo(quality) } ?: emptyList(),
+            this?.upComming?.media?.map { it?.animeBasicInfo.toAnimeInfo(quality) } ?: emptyList(),
+            this?.allTime?.media?.map { it?.animeBasicInfo.toAnimeInfo(quality) } ?: emptyList(),
+            this?.topList?.media?.map { it?.animeBasicInfo.toAnimeInfo(quality) } ?: emptyList()
         )
     )
 }
 
-fun AnimeDetailInfoQuery.Data.toAnimeDetailInfo(): AnimeDetailInfo {
+fun AnimeDetailInfoQuery.Data.toAnimeDetailInfo(quality: LoadQuality): AnimeDetailInfo {
     return with(this.Media) {
         AnimeDetailInfo(
-            animeInfo = this?.animeBasicInfo.toAnimeInfo(),
+            animeInfo = this?.animeBasicInfo.toAnimeInfo(quality),
             titleEnglish = this?.title?.english ?: "",
             titleNative = this?.title?.native ?: "",
             description = this?.description ?: "",
@@ -102,7 +103,7 @@ fun AnimeDetailInfoQuery.Data.toAnimeDetailInfo(): AnimeDetailInfo {
             animeRelationInfo = this?.relations?.edges?.map {
                 AnimeRelationInfo(
                     relationType = it?.relationType?.rawValue ?: "Unknown",
-                    animeBasicInfo = it?.node?.animeBasicInfo.toAnimeInfo()
+                    animeBasicInfo = it?.node?.animeBasicInfo.toAnimeInfo(quality)
                 )
             } ?: emptyList(),
             studioInfo = if (this?.studios?.nodes.isNullOrEmpty()) {
@@ -118,7 +119,7 @@ fun AnimeDetailInfoQuery.Data.toAnimeDetailInfo(): AnimeDetailInfo {
                     id = it?.characterBasicInfo?.id ?: 0,
                     name = it?.characterBasicInfo?.name?.full ?: "",
                     nativeName = it?.characterBasicInfo?.name?.native ?: "",
-                    imageUrl = it?.characterBasicInfo?.image?.toLoadQuality(),
+                    imageUrl = it?.characterBasicInfo?.image?.toLoadQuality(quality),
                     favourites = it?.characterBasicInfo?.favourites ?: 0
                 )
             } ?: emptyList()
@@ -169,6 +170,10 @@ fun AnimeEntity.toAnimeInfo(): AnimeSavedInfo {
     )
 }
 
-fun AnimeBasicInfo.CoverImage.toLoadQuality(): String? {
-    return ""
+fun AnimeBasicInfo.CoverImage.toLoadQuality(quality: LoadQuality): String? {
+    return when (quality) {
+        LoadQuality.MEDIUM -> this.medium
+        LoadQuality.LARGE -> this.large
+        LoadQuality.EXTRA_LARGE -> this.extraLarge
+    }
 }
