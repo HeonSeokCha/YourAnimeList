@@ -1,0 +1,74 @@
+package com.chs.youranimelist.presentation.setting
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.onStart
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+import org.koin.core.annotation.KoinViewModel
+
+@KoinViewModel
+class SettingViewModel(
+
+) : ViewModel() {
+
+    private val _state = MutableStateFlow(SettingState())
+    val state = _state
+        .onStart {
+            initObserve()
+        }
+        .stateIn(
+        viewModelScope,
+        SharingStarted.WhileSubscribed(5000L),
+        _state.value
+    )
+
+    fun onEvent(event: SettingIntent) {
+        when (event) {
+
+            SettingIntent.ClickLoad -> {
+                _state.update {
+                    it.copy(
+                        selectSettingInfo = Constants.TITLE_LOAD_QUALITY,
+                        selectValue = it.loadQualityValue.name,
+                        settingList = Constants.LOAD_QUALITY_LIST,
+                        showDialog = true
+                    )
+                }
+            }
+
+            SettingIntent.ClickSave -> {
+                if (_state.value.selectSettingInfo == null) return
+
+                putSettingValue(_state.value.selectSettingInfo!!.second, _state.value.selectValue)
+                _state.update { it.copy(showDialog = false) }
+            }
+
+            SettingIntent.CloseDialog -> {
+                _state.update { it.copy(showDialog = false) }
+            }
+
+            is SettingIntent.SelectValue -> {
+                _state.update { it.copy(selectValue = event.value) }
+            }
+        }
+    }
+
+    private fun initObserve() {
+        viewModelScope.launch {
+
+        }
+    }
+
+    private fun putSettingValue(
+        key: String,
+        value: String
+    ) {
+        viewModelScope.launch {
+            putStringPrefUseCase(key, value)
+        }
+    }
+}
