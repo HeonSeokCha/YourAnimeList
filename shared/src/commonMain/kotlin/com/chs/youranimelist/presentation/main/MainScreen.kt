@@ -24,6 +24,9 @@ sealed interface MainScreen {
 
     @Serializable
     data object CharaList : MainScreen
+
+    @Serializable
+    data object Setting : MainScreen
 }
 
 enum class BottomNavigation(

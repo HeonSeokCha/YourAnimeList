@@ -26,6 +26,8 @@ import com.chs.youranimelist.presentation.bottom.home.HomeViewModel
 import com.chs.youranimelist.presentation.directionalTransform
 import com.chs.youranimelist.presentation.search.SearchViewModel
 import com.chs.youranimelist.presentation.search.SearchScreenRoot
+import com.chs.youranimelist.presentation.setting.SettingScreenRoot
+import com.chs.youranimelist.presentation.setting.SettingViewModel
 import com.chs.youranimelist.presentation.sortList.SortedListScreenRoot
 import com.chs.youranimelist.presentation.sortList.SortedViewModel
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -103,7 +105,7 @@ fun MainNavHost(
                 )
             }
 
-            entry< MainScreen.SortList>(metadata = NavigationTransitionSpec) { key ->
+            entry<MainScreen.SortList>(metadata = NavigationTransitionSpec) { key ->
                 val viewmodel: SortedViewModel = koinViewModel {
                     parametersOf(key.filter)
                 }
@@ -114,6 +116,12 @@ fun MainNavHost(
                         browseInfo(BrowseInfo(type = MediaType.MEDIA, id = id, idMal = idMal))
                     }
                 )
+            }
+
+            entry<MainScreen.Search> {
+                val viewModel: SettingViewModel = koinViewModel()
+
+                SettingScreenRoot(viewModel)
             }
         }
     )

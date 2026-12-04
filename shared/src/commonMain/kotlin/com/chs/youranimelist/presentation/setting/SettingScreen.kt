@@ -11,9 +11,13 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.chs.youranimelist.presentation.UiConst
 
 @Composable
-fun SettingScreenRoot(viewModel: SettingViewModel) {
+fun SettingScreenRoot(
+    viewModel: SettingViewModel,
+    onBack: () -> Unit
+) {
     val state by viewModel.state.collectAsStateWithLifecycle()
 
     SettingScreen(
@@ -47,7 +51,7 @@ fun SettingScreen(
                 .padding(top = 16.dp, start = 32.dp)
         ) {
             SettingItem(
-                info = Constants.TITLE_LOAD_QUALITY,
+                info = UiConst.TITLE_LOAD_QUALITY,
                 subTitle = state.loadQualityValue.name,
                 clickAble = { onEvent(SettingIntent.ClickLoad) }
             )

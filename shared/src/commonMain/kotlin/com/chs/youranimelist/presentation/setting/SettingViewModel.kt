@@ -2,6 +2,8 @@ package com.chs.youranimelist.presentation.setting
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.chs.youranimelist.presentation.UiConst
+import com.chs.youranimelist.util.Constants
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.onStart
@@ -32,9 +34,9 @@ class SettingViewModel(
             SettingIntent.ClickLoad -> {
                 _state.update {
                     it.copy(
-                        selectSettingInfo = Constants.TITLE_LOAD_QUALITY,
+                        selectSettingInfo = UiConst.TITLE_LOAD_QUALITY,
                         selectValue = it.loadQualityValue.name,
-                        settingList = Constants.LOAD_QUALITY_LIST,
+                        settingList = UiConst.LOAD_QUALITY_LIST,
                         showDialog = true
                     )
                 }
