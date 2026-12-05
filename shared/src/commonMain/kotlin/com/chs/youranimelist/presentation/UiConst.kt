@@ -27,7 +27,7 @@ object UiConst {
     const val MAX_BANNER_SIZE: Int = 5
     const val BANNER_SIZE: Int = 6
     const val TEXT_UNKNOWN_ERROR: String = "Unknown Error.."
-    val TITLE_LOAD_QUALITY: Pair<String, String> = "Load Quality" to Constants.PREF_KEY_LOAD_QUALITY
+    val TITLE_LOAD_QUALITY: Pair<String, LoadQuality> = "Load Quality" to LoadQuality.MEDIUM
     val LOAD_QUALITY_LIST = LoadQuality.entries.map { it.name }
 
     val SEARCH_TAB_LIST = listOf("ANIME", "CHARACTER")
