@@ -52,6 +52,7 @@ class ActorRepositoryImpl(
         actorId: Int,
         sortOptions: List<String>
     ): Flow<PagingData<Pair<CharacterInfo, AnimeInfo>>> {
+        val quality = dataStorePrefManager.getQuality()
         return Pager(
             PagingConfig(
                 pageSize = Constants.PAGING_SIZE,
@@ -61,7 +62,8 @@ class ActorRepositoryImpl(
             VoiceActorAnimePagingSource(
                 apolloClient = apolloClient,
                 voiceActorId = actorId,
-                sortOptions = sortOptions.map { MediaSort.safeValueOf(it) }
+                sortOptions = sortOptions.map { MediaSort.safeValueOf(it) },
+                loadQuality = quality
             )
         }.flow
     }

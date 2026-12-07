@@ -2,19 +2,14 @@ package com.chs.youranimelist.presentation.bottom.home
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalFlexBoxApi
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlexBox
 import androidx.compose.foundation.layout.FlexDirection
 import androidx.compose.foundation.layout.FlexWrap
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -43,7 +38,6 @@ import com.chs.youranimelist.presentation.common.shimmer
 import com.chs.youranimelist.presentation.ui.theme.YourAnimeListTheme
 import kotlin.collections.get
 
-@OptIn(ExperimentalLayoutApi::class, ExperimentalFlexBoxApi::class)
 @Composable
 fun ItemHomeBanner(
     banner: AnimHomeBannerInfo? = null,

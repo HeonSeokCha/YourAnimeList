@@ -7,14 +7,18 @@ import com.apollographql.apollo.api.Optional
 import com.chs.youranimelist.data.ActorMediaListQuery
 import com.chs.youranimelist.data.mapper.toAnimeInfo
 import com.chs.youranimelist.data.mapper.toCharacterInfo
+import com.chs.youranimelist.data.model.LoadQuality
 import com.chs.youranimelist.data.type.MediaSort
 import com.chs.youranimelist.domain.model.AnimeInfo
 import com.chs.youranimelist.domain.model.CharacterInfo
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.single
 
 class VoiceActorAnimePagingSource(
     private val apolloClient: ApolloClient,
     private val voiceActorId: Int,
-    private val sortOptions: List<MediaSort>
+    private val sortOptions: List<MediaSort>,
+    private val loadQuality: Flow<LoadQuality>
 ) : PagingSource<Int, Pair<CharacterInfo, AnimeInfo>>() {
 
     override fun getRefreshKey(state: PagingState<Int, Pair<CharacterInfo, AnimeInfo>>): Int? = null
@@ -38,14 +42,16 @@ class VoiceActorAnimePagingSource(
                 }
             }
 
-            val data = response.data!!.Staff?.characterMedia
+            val loadQuality = loadQuality.single()
 
+            val data = response.data!!.Staff?.characterMedia
 
             LoadResult.Page(
                 data = data?.edges
                     ?.filter { it?.node?.animeBasicInfo?.isAdult != true }
                     ?.map {
-                        it?.characters?.first()?.characterBasicInfo.toCharacterInfo() to it?.node?.animeBasicInfo.toAnimeInfo()
+                        it?.characters?.first()?.characterBasicInfo.toCharacterInfo(loadQuality) to
+                                it?.node?.animeBasicInfo.toAnimeInfo(loadQuality)
                     } ?: emptyList(),
                 prevKey = null,
                 nextKey = if (data?.pageInfo?.pageBasicInfo?.hasNextPage == true) page + 1 else null

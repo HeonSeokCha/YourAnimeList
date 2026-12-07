@@ -7,10 +7,14 @@ import com.apollographql.apollo.api.Optional
 import com.chs.youranimelist.data.SearchCharacterQuery
 import com.chs.youranimelist.domain.model.CharacterInfo
 import com.chs.youranimelist.data.mapper.toCharacterInfo
+import com.chs.youranimelist.data.model.LoadQuality
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.single
 
 class SearchCharacterPagingSource(
     private val apolloClient: ApolloClient,
-    private val search: String
+    private val search: String,
+    private val loadQuality: Flow<LoadQuality>
 ) : PagingSource<Int, CharacterInfo>() {
 
     override fun getRefreshKey(state: PagingState<Int, CharacterInfo>): Int? = null
@@ -37,8 +41,10 @@ class SearchCharacterPagingSource(
                 .data!!
                 .page
 
+            val loadQuality = loadQuality.single()
+
             LoadResult.Page(
-                data = data?.characters?.map { it?.characterBasicInfo?.toCharacterInfo()!! }!!,
+                data = data?.characters?.map { it?.characterBasicInfo?.toCharacterInfo(loadQuality)!! }!!,
                 prevKey = null,
                 nextKey = if (data.pageInfo?.pageBasicInfo?.hasNextPage == true) page + 1 else null
             )

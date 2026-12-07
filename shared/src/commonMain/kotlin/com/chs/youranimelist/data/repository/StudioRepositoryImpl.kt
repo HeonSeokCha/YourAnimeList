@@ -9,6 +9,7 @@ import com.chs.youranimelist.data.StudioQuery
 import com.chs.youranimelist.util.Constants
 import com.chs.youranimelist.data.mapper.toStudioDetailInfo
 import com.chs.youranimelist.data.paging.StudioAnimePagingSource
+import com.chs.youranimelist.data.source.DataStorePrefManager
 import com.chs.youranimelist.domain.model.AnimeInfo
 import com.chs.youranimelist.domain.model.StudioDetailInfo
 import com.chs.youranimelist.domain.repository.StudioRepository
@@ -20,7 +21,8 @@ import org.koin.core.annotation.Single
 
 @Single(binds = [StudioRepository::class])
 class StudioRepositoryImpl(
-    private val apolloClient: ApolloClient
+    private val apolloClient: ApolloClient,
+    private val dataStorePrefManager: DataStorePrefManager
 ) : StudioRepository {
     override suspend fun getStudioDetailInfo(studioId: Int): DataResult<StudioDetailInfo, DataError.RemoteError> {
         return try {
@@ -53,7 +55,8 @@ class StudioRepositoryImpl(
             StudioAnimePagingSource(
                 apolloClient,
                 studioId = studioId,
-                sort = MediaSort.valueOf(studioSort)
+                sort = MediaSort.valueOf(studioSort),
+                loadQuality = dataStorePrefManager.getQuality()
             )
         }.flow
     }

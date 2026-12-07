@@ -6,7 +6,7 @@ componentsResources = "1.12.2"
 foundation = "1.12.2"
 uiToolingPreview = "1.12.2"
 minSdkVersion = "29"
-targetSdkVersion = "36"
+targetSdkVersion = "37"
 versionCode = "1"
 versionName = "1.0"
 
@@ -32,7 +32,7 @@ androidX-activity-compose = { module = "androidx.activity:activity-compose", ver
 components-resources = { module = "org.jetbrains.compose.components:components-resources", version.ref = "componentsResources" }
 foundation = { module = "org.jetbrains.compose.foundation:foundation", version.ref = "foundation" }
 jetbrain-compose-material-icon-extend = "org.jetbrains.compose.material:material-icons-extended:1.7.3"
-jetbrain-matreial3 = "org.jetbrains.compose.material3:material3:1.12.0-alpha03"
+jetbrain-matreial3 = "org.jetbrains.compose.material3:material3:1.13.0"
 lifecycle-viewmodel = { group = "org.jetbrains.androidx.lifecycle", name = "lifecycle-viewmodel", version.ref = "lifecycle" }
 lifecycle-runtime-compose = { group = "org.jetbrains.androidx.lifecycle", name = "lifecycle-runtime-compose", version.ref = "lifecycle" }
 lifecycle-viewmodel-compose = { group = "org.jetbrains.androidx.lifecycle", name = "lifecycle-viewmodel-compose", version.ref = "lifecycle" }

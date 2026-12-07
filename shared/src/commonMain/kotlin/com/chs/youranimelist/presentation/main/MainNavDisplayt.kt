@@ -121,7 +121,10 @@ fun MainNavHost(
             entry<MainScreen.Search> {
                 val viewModel: SettingViewModel = koinViewModel()
 
-                SettingScreenRoot(viewModel)
+                SettingScreenRoot(
+                    viewModel = viewModel,
+                    onBack = { backStack.removeLast() }
+                )
             }
         }
     )

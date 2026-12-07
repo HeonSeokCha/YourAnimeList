@@ -6,13 +6,17 @@ import com.apollographql.apollo.ApolloClient
 import com.apollographql.apollo.api.Optional
 import com.chs.youranimelist.data.CharacterDetailAnimeListQuery
 import com.chs.youranimelist.data.mapper.toAnimeInfo
+import com.chs.youranimelist.data.model.LoadQuality
 import com.chs.youranimelist.domain.model.AnimeInfo
 import com.chs.youranimelist.data.type.MediaSort
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.single
 
 class CharaAnimePagingSource(
     private val apolloClient: ApolloClient,
     private val charaId: Int,
-    private val sort: MediaSort
+    private val sort: MediaSort,
+    private val loadQuality: Flow<LoadQuality>
 ) : PagingSource<Int, AnimeInfo>() {
 
     override fun getRefreshKey(state: PagingState<Int, AnimeInfo>): Int? = null
@@ -43,10 +47,12 @@ class CharaAnimePagingSource(
                 .character
                 ?.media
 
+            val loadQuality = loadQuality.single()
+
             LoadResult.Page(
                 data = data?.edges?.filter { it?.node?.animeBasicInfo?.isAdult == false }
                     ?.map {
-                        it?.node?.animeBasicInfo.toAnimeInfo()
+                        it?.node?.animeBasicInfo.toAnimeInfo(loadQuality)
                     } ?: emptyList(),
                 prevKey = null,
                 nextKey = if (data?.pageInfo?.pageBasicInfo?.hasNextPage == true) page + 1

@@ -7,6 +7,7 @@ import com.apollographql.apollo.ApolloClient
 import com.chs.youranimelist.util.Constants
 import com.chs.youranimelist.data.paging.SearchAnimePagingSource
 import com.chs.youranimelist.data.paging.SearchCharacterPagingSource
+import com.chs.youranimelist.data.source.DataStorePrefManager
 import com.chs.youranimelist.data.source.db.dao.SearchListDao
 import com.chs.youranimelist.data.source.db.entity.SearchHistoryEntity
 import com.chs.youranimelist.domain.model.AnimeInfo
@@ -18,7 +19,8 @@ import org.koin.core.annotation.Single
 @Single(binds = [SearchRepository::class])
 class SearchRepositoryImpl(
     private val apolloClient: ApolloClient,
-    private val dao: SearchListDao
+    private val dao: SearchListDao,
+    private val dataStorePrefManager: DataStorePrefManager
 ) : SearchRepository {
     override fun getAnimeSearchResult(query: String): Flow<PagingData<AnimeInfo>> {
         return Pager(
@@ -29,7 +31,8 @@ class SearchRepositoryImpl(
         ) {
             SearchAnimePagingSource(
                 apolloClient = apolloClient,
-                search = query
+                search = query,
+                loadQuality = dataStorePrefManager.getQuality()
             )
         }.flow
     }
@@ -42,8 +45,9 @@ class SearchRepositoryImpl(
             )
         ) {
             SearchCharacterPagingSource(
-                apolloClient,
-                search = name
+                apolloClient = apolloClient,
+                search = name,
+                loadQuality = dataStorePrefManager.getQuality()
             )
         }.flow
     }

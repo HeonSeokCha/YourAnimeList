@@ -106,7 +106,8 @@ class AnimeRepositoryImpl(
                 seasonYear = filter.selectYear,
                 genres = filter.selectGenre,
                 tags = filter.selectTags,
-                status = MediaStatus.entries.find { it.rawValue == filter.selectStatus?.rawValue }
+                status = MediaStatus.entries.find { it.rawValue == filter.selectStatus?.rawValue },
+                loadQuality = dataStorePrefManager.getQuality()
             )
         }.flow
     }
@@ -143,7 +144,8 @@ class AnimeRepositoryImpl(
         ) {
             AnimeRecPagingSource(
                 apolloClient = apolloClient,
-                animeId = animeId
+                animeId = animeId,
+                quality = dataStorePrefManager.getQuality()
             )
         }.flow
     }

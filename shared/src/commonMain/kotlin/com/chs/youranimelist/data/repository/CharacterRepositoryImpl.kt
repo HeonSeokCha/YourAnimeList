@@ -65,7 +65,8 @@ class CharacterRepositoryImpl(
             CharaAnimePagingSource(
                 apolloClient,
                 charaId = characterId,
-                sort = MediaSort.safeValueOf(sort)
+                sort = MediaSort.safeValueOf(sort),
+                loadQuality = dataStorePrefManager.getQuality()
             )
         }.flow
     }
