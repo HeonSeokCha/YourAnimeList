@@ -10,7 +10,7 @@ import com.chs.youranimelist.data.model.LoadQuality
 import com.chs.youranimelist.domain.model.AnimeInfo
 import com.chs.youranimelist.data.type.MediaSort
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.single
+import kotlinx.coroutines.flow.first
 
 class CharaAnimePagingSource(
     private val apolloClient: ApolloClient,
@@ -47,7 +47,7 @@ class CharaAnimePagingSource(
                 .character
                 ?.media
 
-            val loadQuality = loadQuality.single()
+            val loadQuality = loadQuality.first()
 
             LoadResult.Page(
                 data = data?.edges?.filter { it?.node?.animeBasicInfo?.isAdult == false }

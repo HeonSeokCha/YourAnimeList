@@ -23,5 +23,6 @@ class MalService(private val client: HttpClient) {
 
 class CustomHttpLogger : Logger {
     override fun log(message: String) {
+        print(message)
     }
 }

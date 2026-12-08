@@ -78,7 +78,7 @@ fun HomeScreen(
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         when {
-            state.isLoading || state.animeRecommendList == null -> {
+            state.isLoading -> {
                 item {
                     ItemHomeBanner()
                 }
@@ -88,7 +88,7 @@ fun HomeScreen(
                 }
             }
 
-            state.isError -> {
+            state.isError || state.animeRecommendList == null -> {
 
             }
 

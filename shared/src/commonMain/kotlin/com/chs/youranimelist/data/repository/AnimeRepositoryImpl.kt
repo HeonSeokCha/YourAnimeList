@@ -33,6 +33,7 @@ import com.chs.youranimelist.data.mapper.toAnimeEntity
 import com.chs.youranimelist.data.mapper.toAnimeInfo
 import com.chs.youranimelist.data.mapper.toAnimeRecommendList
 import com.chs.youranimelist.data.mapper.toAnimeThemeInfo
+import com.chs.youranimelist.data.model.LoadQuality
 import com.chs.youranimelist.data.source.DataStorePrefManager
 import com.chs.youranimelist.data.source.MalService
 import com.chs.youranimelist.domain.model.AnimeSavedInfo
@@ -42,8 +43,8 @@ import kotlinx.coroutines.IO
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.flow.single
 import kotlinx.coroutines.withContext
 import org.koin.core.annotation.Single
 
@@ -83,7 +84,7 @@ class AnimeRepositoryImpl(
                 }
             }
 
-            val quality = dataStorePrefManager.getQuality().single()
+            val quality = dataStorePrefManager.getQuality().first()
             DataResult.Success(response.data.toAnimeRecommendList(quality))
         } catch (e: Exception) {
             DataResult.Error(DataError.RemoteError(e.message))
@@ -128,7 +129,7 @@ class AnimeRepositoryImpl(
                 }
             }
 
-            val quality = dataStorePrefManager.getQuality().single()
+            val quality = dataStorePrefManager.getQuality().first()
             DataResult.Success(response.data!!.toAnimeDetailInfo(quality))
         } catch (e: Exception) {
             DataResult.Error(DataError.RemoteError(e.message))

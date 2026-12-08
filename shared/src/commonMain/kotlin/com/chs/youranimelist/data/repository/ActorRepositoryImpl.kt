@@ -18,7 +18,7 @@ import com.chs.youranimelist.util.DataResult
 import com.chs.youranimelist.domain.model.VoiceActorDetailInfo
 import com.chs.youranimelist.domain.repository.ActorRepository
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.single
+import kotlinx.coroutines.flow.first
 import org.koin.core.annotation.Single
 
 @Single(binds = [ActorRepository::class])
@@ -41,7 +41,7 @@ class ActorRepositoryImpl(
                 }
             }
 
-            val quality = dataStorePrefManager.getQuality().single()
+            val quality = dataStorePrefManager.getQuality().first()
             DataResult.Success(response.data.toVoiceActorDetailInfo(quality))
         } catch (e: Exception) {
             DataResult.Error(DataError.RemoteError(e.message))

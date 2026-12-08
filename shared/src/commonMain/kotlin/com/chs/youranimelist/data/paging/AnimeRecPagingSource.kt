@@ -9,7 +9,7 @@ import com.chs.youranimelist.data.mapper.toAnimeInfo
 import com.chs.youranimelist.data.model.LoadQuality
 import com.chs.youranimelist.domain.model.AnimeInfo
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.single
+import kotlinx.coroutines.flow.first
 
 class AnimeRecPagingSource(
     private val apolloClient: ApolloClient,
@@ -43,7 +43,7 @@ class AnimeRecPagingSource(
                 .Media
                 ?.recommendations
 
-            val quality = quality.single()
+            val quality = quality.first()
 
             LoadResult.Page(
                 data = data?.nodes?.filter { it?.mediaRecommendation?.animeBasicInfo?.isAdult == false }

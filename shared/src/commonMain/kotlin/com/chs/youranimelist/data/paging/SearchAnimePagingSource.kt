@@ -9,7 +9,7 @@ import com.chs.youranimelist.data.mapper.toAnimeInfo
 import com.chs.youranimelist.data.model.LoadQuality
 import com.chs.youranimelist.domain.model.AnimeInfo
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.single
+import kotlinx.coroutines.flow.first
 
 class SearchAnimePagingSource(
     private val apolloClient: ApolloClient,
@@ -39,7 +39,7 @@ class SearchAnimePagingSource(
 
             val data = response.data!!.page
 
-            val loadQuality = loadQuality.single()
+            val loadQuality = loadQuality.first()
 
             LoadResult.Page(
                 data = data?.media?.map { it?.animeBasicInfo.toAnimeInfo(loadQuality) }

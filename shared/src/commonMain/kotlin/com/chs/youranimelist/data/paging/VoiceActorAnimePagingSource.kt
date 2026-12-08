@@ -12,7 +12,7 @@ import com.chs.youranimelist.data.type.MediaSort
 import com.chs.youranimelist.domain.model.AnimeInfo
 import com.chs.youranimelist.domain.model.CharacterInfo
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.single
+import kotlinx.coroutines.flow.first
 
 class VoiceActorAnimePagingSource(
     private val apolloClient: ApolloClient,
@@ -42,7 +42,7 @@ class VoiceActorAnimePagingSource(
                 }
             }
 
-            val loadQuality = loadQuality.single()
+            val loadQuality = loadQuality.first()
 
             val data = response.data!!.Staff?.characterMedia
 

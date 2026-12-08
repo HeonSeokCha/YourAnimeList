@@ -9,7 +9,7 @@ import com.chs.youranimelist.domain.model.CharacterInfo
 import com.chs.youranimelist.data.mapper.toCharacterInfo
 import com.chs.youranimelist.data.model.LoadQuality
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.single
+import kotlinx.coroutines.flow.first
 
 class SearchCharacterPagingSource(
     private val apolloClient: ApolloClient,
@@ -41,7 +41,7 @@ class SearchCharacterPagingSource(
                 .data!!
                 .page
 
-            val loadQuality = loadQuality.single()
+            val loadQuality = loadQuality.first()
 
             LoadResult.Page(
                 data = data?.characters?.map { it?.characterBasicInfo?.toCharacterInfo(loadQuality)!! }!!,

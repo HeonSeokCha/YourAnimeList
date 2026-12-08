@@ -31,6 +31,7 @@ class DataStorePrefManager(
             emit(emptyPreferences())
         }.map { preferences ->
             val prefKey = stringPreferencesKey(Constants.PREF_KEY_LOAD_QUALITY)
-            LoadQuality.valueOf(preferences[prefKey] as String)
+            val value = preferences[prefKey] ?: LoadQuality.MEDIUM.name
+            LoadQuality.valueOf(value)
         }
 }

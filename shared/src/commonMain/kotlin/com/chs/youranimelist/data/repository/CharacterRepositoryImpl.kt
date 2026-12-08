@@ -21,8 +21,8 @@ import com.chs.youranimelist.data.type.MediaSort
 import com.chs.youranimelist.util.DataError
 import com.chs.youranimelist.util.DataResult
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.flow.single
 import org.koin.core.annotation.Single
 
 @Single(binds = [CharacterRepository::class])
@@ -45,7 +45,7 @@ class CharacterRepositoryImpl(
                     DataResult.Error(DataError.RemoteError(response.exception!!.message))
                 }
             }
-            val quality = dataStorePrefManager.getQuality().single()
+            val quality = dataStorePrefManager.getQuality().first()
             DataResult.Success(response.data?.character?.toCharacterDetailInfo(quality)!!)
         } catch (e: Exception) {
             DataResult.Error(DataError.RemoteError(e.message))

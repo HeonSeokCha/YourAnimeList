@@ -12,7 +12,7 @@ import com.chs.youranimelist.data.type.MediaSeason
 import com.chs.youranimelist.data.type.MediaSort
 import com.chs.youranimelist.data.type.MediaStatus
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.single
+import kotlinx.coroutines.flow.first
 
 class AnimeSortPagingSource(
     private val apolloClient: ApolloClient,
@@ -56,7 +56,7 @@ class AnimeSortPagingSource(
                 .data!!
                 .page
 
-            val loadQuality = loadQuality.single()
+            val loadQuality = loadQuality.first()
 
             LoadResult.Page(
                 data = data?.media?.filter { it?.animeBasicInfo?.isAdult == false }?.map {

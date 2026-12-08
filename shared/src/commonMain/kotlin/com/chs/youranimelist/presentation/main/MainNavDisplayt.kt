@@ -118,7 +118,7 @@ fun MainNavHost(
                 )
             }
 
-            entry<MainScreen.Search> {
+            entry<MainScreen.Setting> {
                 val viewModel: SettingViewModel = koinViewModel()
 
                 SettingScreenRoot(
