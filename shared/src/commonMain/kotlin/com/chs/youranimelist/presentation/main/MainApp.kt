@@ -39,6 +39,7 @@ fun MainApp(onBrowse: (BrowseInfo) -> Unit) {
                         backStack = backStack.backStack,
                         onSearch = { currentSearchQuery = it },
                         onNavigateSearch = { backStack.add(MainScreen.Search) },
+                        onNavigateSetting = { backStack.add(MainScreen.Setting) },
                         onBack = { backStack.removeLast() }
                     )
                 },

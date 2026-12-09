@@ -121,10 +121,7 @@ fun MainNavHost(
             entry<MainScreen.Setting> {
                 val viewModel: SettingViewModel = koinViewModel()
 
-                SettingScreenRoot(
-                    viewModel = viewModel,
-                    onBack = { backStack.removeLast() }
-                )
+                SettingScreenRoot(viewModel = viewModel)
             }
         }
     )

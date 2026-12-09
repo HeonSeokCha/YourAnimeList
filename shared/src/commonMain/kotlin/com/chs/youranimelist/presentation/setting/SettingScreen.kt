@@ -14,10 +14,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.chs.youranimelist.presentation.UiConst
 
 @Composable
-fun SettingScreenRoot(
-    viewModel: SettingViewModel,
-    onBack: () -> Unit
-) {
+fun SettingScreenRoot(viewModel: SettingViewModel) {
     val state by viewModel.state.collectAsStateWithLifecycle()
 
     SettingScreen(

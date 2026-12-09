@@ -49,9 +49,9 @@ class SettingViewModel(
 
             SettingIntent.ClickSave -> {
                 if (_state.value.selectSettingInfo == null) return
-
-                putSettingValue(_state.value.selectSettingInfo!!.second)
-                _state.update { it.copy(showDialog = false) }
+                val quality = LoadQuality.valueOf(_state.value.selectValue)
+                putSettingValue(quality)
+                _state.update { it.copy(showDialog = false, selectSettingInfo = _state.value.selectValue to quality) }
             }
 
             SettingIntent.CloseDialog -> {
@@ -66,7 +66,11 @@ class SettingViewModel(
 
     private fun initObserve() {
         viewModelScope.launch {
-            getLoadQualityUseCase().first()
+            getLoadQualityUseCase().collect { value ->
+                _state.update {
+                    it.copy(selectValue = value.name)
+                }
+            }
         }
     }
 

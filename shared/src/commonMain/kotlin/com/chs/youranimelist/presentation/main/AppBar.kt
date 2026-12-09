@@ -1,7 +1,9 @@
 package com.chs.youranimelist.presentation.main
 
+import androidx.compose.foundation.layout.Row
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.twotone.Search
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -12,16 +14,16 @@ import com.chs.youranimelist.res.Res
 import com.chs.youranimelist.res.app_name
 import org.jetbrains.compose.resources.stringResource
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AppBar(
     backStack: SnapshotStateList<MainScreen>,
     onSearch: (String) -> Unit,
     onNavigateSearch: () -> Unit,
+    onNavigateSetting: () -> Unit,
     onBack: () -> Unit
 ) {
     when (backStack.last()) {
-        is MainScreen.SortList -> {
+        is MainScreen.SortList, is MainScreen.Setting -> {
             TopAppBar(
                 title = {},
                 colors = TopAppBarDefaults.topAppBarColors(
@@ -56,11 +58,18 @@ fun AppBar(
                     actionIconContentColor = Color.White
                 ),
                 actions = {
-                    IconButton(onClick = onNavigateSearch) {
-                        Icon(
-                            imageVector = Icons.TwoTone.Search,
-                            contentDescription = null
-                        )
+
+                    Row {
+                        IconButton(onClick = onNavigateSetting) {
+                            Icon(Icons.Default.Settings, null)
+                        }
+
+                        IconButton(onClick = onNavigateSearch) {
+                            Icon(
+                                imageVector = Icons.TwoTone.Search,
+                                contentDescription = null
+                            )
+                        }
                     }
                 }
             )
