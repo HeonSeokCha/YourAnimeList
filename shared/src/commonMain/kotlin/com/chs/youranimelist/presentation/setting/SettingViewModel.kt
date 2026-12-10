@@ -68,7 +68,7 @@ class SettingViewModel(
         viewModelScope.launch {
             getLoadQualityUseCase().collect { value ->
                 _state.update {
-                    it.copy(selectValue = value.name)
+                    it.copy(loadQualityValue = value)
                 }
             }
         }

@@ -60,15 +60,15 @@ fun AppBar(
                 actions = {
 
                     Row {
-                        IconButton(onClick = onNavigateSetting) {
-                            Icon(Icons.Default.Settings, null)
-                        }
-
                         IconButton(onClick = onNavigateSearch) {
                             Icon(
                                 imageVector = Icons.TwoTone.Search,
                                 contentDescription = null
                             )
+                        }
+
+                        IconButton(onClick = onNavigateSetting) {
+                            Icon(Icons.Default.Settings, null)
                         }
                     }
                 }
