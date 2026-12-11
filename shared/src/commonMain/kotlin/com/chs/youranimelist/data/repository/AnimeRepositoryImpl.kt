@@ -43,6 +43,9 @@ import kotlinx.coroutines.IO
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.emitAll
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
@@ -58,14 +61,14 @@ class AnimeRepositoryImpl(
     private val dataStorePrefManager: DataStorePrefManager
 ) : AnimeRepository {
 
-    override suspend fun getAnimeRecommendList(
+    override fun getAnimeRecommendList(
         currentSeason: SeasonType,
         nextSeason: SeasonType,
         currentYear: Int,
         variationYear: Int
-    ): DataResult<AnimeRecommendList, DataError.RemoteError> {
-        return try {
-            val response = apolloClient
+    ): Flow<DataResult<AnimeRecommendList, DataError.RemoteError>> = flow {
+        val response = try {
+            apolloClient
                 .query(
                     HomeAnimeListQuery(
                         currentSeason = Optional.present(MediaSeason.valueOf(currentSeason.rawValue)),
@@ -75,20 +78,28 @@ class AnimeRepositoryImpl(
                     )
                 )
                 .execute()
-
-            if (response.data == null) {
-                return if (response.exception == null) {
-                    DataResult.Error(DataError.RemoteError(response.errors!!.first().message))
-                } else {
-                    DataResult.Error(DataError.RemoteError(response.exception!!.message))
-                }
-            }
-
-            val quality = dataStorePrefManager.getQuality().first()
-            DataResult.Success(response.data.toAnimeRecommendList(quality))
         } catch (e: Exception) {
-            DataResult.Error(DataError.RemoteError(e.message))
+            emit(DataResult.Error(DataError.RemoteError(e.message)))
+            return@flow
         }
+
+        val data = response.data
+        if (data == null) {
+            emit(
+                DataResult.Error(
+                    DataError.RemoteError(
+                        response.exception?.message ?: response.errors?.firstOrNull()?.message
+                    )
+                )
+            )
+            return@flow
+        }
+
+        emitAll(
+            dataStorePrefManager.getQuality()
+                .distinctUntilChanged()
+                .map { quality -> DataResult.Success(data.toAnimeRecommendList(quality)) }
+        )
     }
 
     override fun getAnimeFilteredList(

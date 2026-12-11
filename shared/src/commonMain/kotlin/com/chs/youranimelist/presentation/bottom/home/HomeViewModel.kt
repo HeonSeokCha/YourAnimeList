@@ -113,19 +113,22 @@ class HomeViewModel(
                 nextSeason = Util.getNextSeason(),
                 currentYear = Util.getCurrentYear(),
                 variationYear = Util.getVariationYear()
-            ).onSuccess { data ->
-                _state.update {
-                    it.copy(
-                        isLoading = false,
-                        animeRecommendList = data,
-                    )
-                }
-            }.onError { error ->
-                _state.update {
-                    it.copy(
-                        isLoading = false,
-                        isError = true
-                    )
+            ).collect { result ->
+                result.onSuccess { data ->
+                    _state.update {
+                        it.copy(
+                            isLoading = false,
+                            isError = false,
+                            animeRecommendList = data,
+                        )
+                    }
+                }.onError { error ->
+                    _state.update {
+                        it.copy(
+                            isLoading = false,
+                            isError = true
+                        )
+                    }
                 }
             }
         }

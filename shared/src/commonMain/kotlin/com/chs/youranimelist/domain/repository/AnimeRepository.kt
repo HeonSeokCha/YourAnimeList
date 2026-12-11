@@ -15,12 +15,12 @@ import kotlinx.coroutines.flow.Flow
 
 interface AnimeRepository : BaseMediaRepository<AnimeSavedInfo> {
 
-    suspend fun getAnimeRecommendList(
+    fun getAnimeRecommendList(
         currentSeason: SeasonType,
         nextSeason: SeasonType,
         currentYear: Int,
         variationYear: Int
-    ): DataResult<AnimeRecommendList, DataError.RemoteError>
+    ): Flow<DataResult<AnimeRecommendList, DataError.RemoteError>>
 
     fun getAnimeFilteredList(filter: SortFilter): Flow<PagingData<AnimeInfo>>
 
