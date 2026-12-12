@@ -12,7 +12,7 @@ import com.chs.youranimelist.data.model.LoadQuality
 
 @Composable
 fun SettingItem(
-    info: Pair<String, LoadQuality>,
+    title: String,
     subTitle: String,
     clickAble: () -> Unit
 ) {
@@ -23,7 +23,7 @@ fun SettingItem(
             .clickable { clickAble() }
     ) {
         Text(
-            text = info.first,
+            text = title,
             fontSize = 22.sp
         )
 

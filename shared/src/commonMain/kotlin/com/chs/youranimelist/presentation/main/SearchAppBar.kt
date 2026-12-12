@@ -67,7 +67,6 @@ import com.chs.youranimelist.presentation.ui.theme.Red500
 import kotlinx.coroutines.launch
 import org.koin.compose.viewmodel.koinViewModel
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SearchAppBar(
     onSearch: (String) -> Unit,

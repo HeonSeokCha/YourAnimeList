@@ -48,9 +48,9 @@ fun SettingScreen(
                 .padding(top = 16.dp, start = 32.dp)
         ) {
             SettingItem(
-                info = UiConst.TITLE_LOAD_QUALITY,
-                subTitle = state.loadQualityValue.name,
-                clickAble = { onEvent(SettingIntent.ClickLoad) }
+                title = UiConst.TITLE_LOAD_QUALITY,
+                subTitle = state.loadQualityValue.desc,
+                clickAble = { onEvent(SettingIntent.ClickItem) }
             )
         }
 
@@ -68,7 +68,7 @@ fun SettingScreen(
                     }
                 }, title = {
                     Text(
-                        text = state.selectSettingInfo?.first!!,
+                        text = UiConst.TITLE_LOAD_QUALITY,
                         fontSize = 18.sp,
                         color = Color.Black,
                         fontWeight = FontWeight.Bold
@@ -96,7 +96,7 @@ fun SettingScreen(
                                 )
 
                                 Text(
-                                    text = it,
+                                    text = it.desc,
                                     fontSize = 16.sp,
                                     color = Color.Black
                                 )

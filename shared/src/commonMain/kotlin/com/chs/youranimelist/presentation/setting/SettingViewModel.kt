@@ -28,30 +28,26 @@ class SettingViewModel(
             initObserve()
         }
         .stateIn(
-        viewModelScope,
-        SharingStarted.WhileSubscribed(5000L),
-        _state.value
-    )
+            viewModelScope,
+            SharingStarted.WhileSubscribed(5000L),
+            _state.value
+        )
 
     fun onEvent(event: SettingIntent) {
         when (event) {
-
-            SettingIntent.ClickLoad -> {
-                _state.update {
-                    it.copy(
-                        selectSettingInfo = UiConst.TITLE_LOAD_QUALITY,
-                        selectValue = it.loadQualityValue.name,
-                        settingList = UiConst.LOAD_QUALITY_LIST,
-                        showDialog = true
-                    )
-                }
+            SettingIntent.ClickItem -> {
+                _state.update { it.copy(showDialog = true) }
             }
 
             SettingIntent.ClickSave -> {
-                if (_state.value.selectSettingInfo == null) return
-                val quality = LoadQuality.valueOf(_state.value.selectValue)
+                val quality = _state.value.selectValue
                 putSettingValue(quality)
-                _state.update { it.copy(showDialog = false, selectSettingInfo = _state.value.selectValue to quality) }
+                _state.update {
+                    it.copy(
+                        loadQualityValue = quality,
+                        showDialog = false
+                    )
+                }
             }
 
             SettingIntent.CloseDialog -> {
@@ -66,6 +62,13 @@ class SettingViewModel(
 
     private fun initObserve() {
         viewModelScope.launch {
+            _state.update {
+                it.copy(
+                    selectValue = getLoadQualityUseCase().first()
+
+                )
+            }
+
             getLoadQualityUseCase().collect { value ->
                 _state.update {
                     it.copy(loadQualityValue = value)
